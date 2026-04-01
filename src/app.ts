@@ -21,7 +21,14 @@ app.use(express.json());
 app.use(globalLimiter);
 
 // Swagger documentation
-app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(openApiSpec));
+const swaggerOptions = {
+  customCssUrl: "https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui.css",
+  customJs: [
+    "https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui-bundle.js",
+    "https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14/swagger-ui-standalone-preset.js",
+  ],
+};
+app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(openApiSpec, swaggerOptions));
 app.get("/api/docs.json", (_req, res) => res.json(openApiSpec));
 
 // Health check
