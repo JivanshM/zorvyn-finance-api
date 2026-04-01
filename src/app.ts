@@ -1,6 +1,5 @@
 import express from "express";
 import cors from "cors";
-import swaggerJsdoc from "swagger-jsdoc";
 import swaggerUi from "swagger-ui-express";
 import { globalLimiter } from "./middleware/rateLimiter";
 import { errorHandler } from "./middleware/errorHandler";
@@ -9,6 +8,7 @@ import userRoutes from "./routes/user.routes";
 import recordRoutes from "./routes/record.routes";
 import dashboardRoutes from "./routes/dashboard.routes";
 import { getDb } from "./database";
+import { openApiSpec } from "./openapi";
 
 const app = express();
 
@@ -21,33 +21,8 @@ app.use(express.json());
 app.use(globalLimiter);
 
 // Swagger documentation
-const swaggerSpec = swaggerJsdoc({
-  definition: {
-    openapi: "3.0.0",
-    info: {
-      title: "Zorvyn Finance Dashboard API",
-      version: "1.0.0",
-      description:
-        "Backend API for a finance dashboard with role-based access control, financial record management, and analytics.",
-    },
-    servers: [
-      { url: "/", description: "Current server" },
-    ],
-    components: {
-      securitySchemes: {
-        bearerAuth: {
-          type: "http",
-          scheme: "bearer",
-          bearerFormat: "JWT",
-        },
-      },
-    },
-  },
-  apis: ["./src/routes/*.ts"],
-});
-
-app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
-app.get("/api/docs.json", (_req, res) => res.json(swaggerSpec));
+app.use("/api/docs", swaggerUi.serve, swaggerUi.setup(openApiSpec));
+app.get("/api/docs.json", (_req, res) => res.json(openApiSpec));
 
 // Health check
 app.get("/", (_req, res) => {
