@@ -6,9 +6,9 @@ Built with **Node.js**, **Express**, **TypeScript**, **SQLite**, and **JWT authe
 
 ## Live API
 
-**Base URL:** _Deployed on Vercel (see deployment section)_
+**Base URL:** https://zorvyn-silk.vercel.app
 
-**Interactive Docs:** `{BASE_URL}/api/docs`
+**Interactive Docs:** https://zorvyn-silk.vercel.app/api/docs
 
 ## Quick Start
 

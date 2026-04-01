@@ -6,3 +6,5 @@ dist/
 *.db
 .vercel/
 coverage/
+
+.vercel
